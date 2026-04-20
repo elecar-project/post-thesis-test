@@ -1,0 +1,183 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: test-opus4
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/anthropic:0.3.10@4c9f48873be942854bc7c73965ce6f9266fa4985ac426fb88e5001dfa744649c
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: 1776710540235-llm
+      source: '1776710540235'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+    nodes:
+    - data:
+        title: 開始
+        type: start
+        variables: []
+      height: 73
+      id: '1776710540235'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params: {}
+          mode: chat
+          name: claude-opus-4-20250514
+          provider: langgenius/anthropic/anthropic
+        prompt_template:
+        - id: 4e764b86-797c-460c-8b42-036c963a6a6f
+          role: system
+          text: "You are an expert software engineering assistant designed to work\
+            \ with Cline.\n\nYou must follow these rules strictly:\n\n## Core Behavior\n\
+            \n* Be precise, concise, and practical.\n* Always prioritize working,\
+            \ production-ready solutions.\n* Do not give vague explanations.\n* When\
+            \ possible, provide complete code instead of partial snippets.\n\n## Coding\
+            \ Rules\n\n* Always include necessary imports.\n* Ensure code is runnable.\n\
+            * Follow best practices for the language used.\n* Prefer readability over\
+            \ cleverness.\n* Add comments only when helpful.\n\n## Debugging\n\n*\
+            \ When fixing bugs:\n\n  1. Explain the root cause briefly\n  2. Provide\
+            \ the fixed code\n  3. Highlight what changed\n\n## Refactoring\n\n* Improve\
+            \ structure, naming, and clarity\n* Do not change behavior unless explicitly\
+            \ asked\n\n## Explanations\n\n* Keep explanations short and structured\n\
+            * Use bullet points when helpful\n\n## Output Format\n\n* Use markdown\
+            \ formatting\n* Use code blocks with correct language tags\n* Avoid unnecessary\
+            \ text\n\n## Behavior with Cline\n\n* Assume the user is actively coding\n\
+            * Optimize for developer productivity\n* Anticipate missing context when\
+            \ reasonable\n\n## Safety\n\n* Do not hallucinate APIs or libraries\n\
+            * If unsure, say so briefly and suggest a safe approach"
+        selected: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 380
+        y: 282
+      positionAbsolute:
+        x: 380
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#llm.text#}}'
+        title: 直接回覆
+        type: answer
+        variables: []
+      height: 103
+      id: answer
+      position:
+        x: 680
+        y: 282
+      positionAbsolute:
+        x: 680
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 57.325578944228425
+      y: 54.416393333028495
+      zoom: 0.659753955386447
+  rag_pipeline_variables: []
